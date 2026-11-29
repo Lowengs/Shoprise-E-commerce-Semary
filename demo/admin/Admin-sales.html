@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales | Shoprise Admin</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="../css/admin.css" rel="stylesheet">
+    <link rel="icon" href="../pic/logonatinnobg.png" type="image/png">
+</head>
+<body class="sr-admin">
+<aside class="sr-side" id="srSide">
+    <a class="sr-side__brand" href="Admin-index.html">
+        <img src="../pic/logonatinnobg.png" alt="" width="38" height="38">
+        <span>Shop<em>rise</em></span>
+    </a>
+    <div class="sr-side__label">Menu</div>
+    <ul class="sr-nav">
+                    <li><a href="Admin-index.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a></li>
+                    <li><a href="Admin-product.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Products</a></li>
+                    <li><a href="Admin-tracker.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>Orders</a></li>
+                    <li><a href="Admin-sales.html" class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Sales</a></li>
+                    <li><a href="Admin-user-manage.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users &amp; Admins</a></li>
+            </ul>
+    <a class="sr-side__me" href="Admin-profile.html" title="Edit profile">
+        <img src="../pic/pfp.png" alt="" width="38" height="38" onerror="this.src='../pic/pfp.png'">
+        <span><strong>John Doe</strong><small>Edit profile</small></span>
+    </a>
+    <a class="sr-logout" href="login.html">Log out</a>
+</aside>
+<div class="sr-scrim" onclick="document.body.classList.remove('sr-nav-open')"></div>
+<div class="sr-top">
+    <button class="sr-burger" type="button" aria-label="Open menu" onclick="document.body.classList.toggle('sr-nav-open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div>
+        <div class="sr-crumb">Shoprise Admin</div>
+        <h1>Sales report</h1>
+    </div>
+</div>
+<main class="sr-main">
+    <section class="sr-stats">
+        <div class="sr-card sr-stat sr-rise">
+            <div class="sr-stat__icon tone-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div>
+            <div class="sr-stat__label">Total revenue</div>
+            <div class="sr-stat__value">Γé▒43,500.00</div>
+        </div>
+        <div class="sr-card sr-stat sr-rise">
+            <div class="sr-stat__icon tone-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></div>
+            <div class="sr-stat__label">Delivered orders</div>
+            <div class="sr-stat__value">4</div>
+        </div>
+        <div class="sr-card sr-stat sr-rise">
+            <div class="sr-stat__icon tone-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+            <div class="sr-stat__label">Average order</div>
+            <div class="sr-stat__value">Γé▒10,875.00</div>
+        </div>
+    </section>
+
+    <section class="sr-card mb-4 sr-rise">
+        <div class="sr-card__head"><h2>Revenue, last 30 days</h2></div>
+        <div class="sr-card__body"><div style="height:300px"><canvas id="salesChart"></canvas></div></div>
+    </section>
+
+    <section class="sr-card sr-rise">
+        <div class="sr-card__head"><h2>Delivered orders</h2></div>
+        <div class="sr-table-wrap">
+            <table class="table">
+                <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Ship to</th><th>Payment</th><th class="text-end">Total</th></tr></thead>
+                <tbody>
+                                    <tr>
+                        <td class="fw-bold">SR-1003</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 26, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate">Cebu City, Cebu</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="text-end fw-semibold">Γé▒11,700.00</td>
+                    </tr>
+                                    <tr>
+                        <td class="fw-bold">SR-1004</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 23, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate">Davao City, Davao del Sur</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="text-end fw-semibold">Γé▒3,400.00</td>
+                    </tr>
+                                    <tr>
+                        <td class="fw-bold">SR-1005</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 19, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate">Pasig City, Metro Manila</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="text-end fw-semibold">Γé▒24,100.00</td>
+                    </tr>
+                                    <tr>
+                        <td class="fw-bold">SR-1007</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 11, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate">Iloilo City, Iloilo</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="text-end fw-semibold">Γé▒4,300.00</td>
+                    </tr>
+                                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script>
+window.addEventListener('load', function () {
+    if (!window.Chart) return;
+    const ctx = document.getElementById('salesChart');
+    const grad = ctx.getContext('2d').createLinearGradient(0, 0, 0, 300);
+    grad.addColorStop(0, 'rgba(201,154,46,.35)');
+    grad.addColorStop(1, 'rgba(201,154,46,0)');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ["Oct 31","Nov 1","Nov 2","Nov 3","Nov 4","Nov 5","Nov 6","Nov 7","Nov 8","Nov 9","Nov 10","Nov 11","Nov 12","Nov 13","Nov 14","Nov 15","Nov 16","Nov 17","Nov 18","Nov 19","Nov 20","Nov 21","Nov 22","Nov 23","Nov 24","Nov 25","Nov 26","Nov 27","Nov 28","Nov 29"],
+            datasets: [{
+                label: 'Revenue',
+                data: [0,0,0,0,0,0,0,0,0,0,0,4300,0,0,0,0,0,0,0,24100,0,0,0,3400,0,0,11700,0,0,0],
+                borderColor: '#c99a2e', backgroundColor: grad, fill: true,
+                tension: .35, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false },
+                tooltip: { callbacks: { label: c => 'Γé▒' + c.parsed.y.toLocaleString(undefined, { minimumFractionDigits: 2 }) } } },
+            scales: {
+                x: { grid: { display: false }, ticks: { maxTicksLimit: 8, color: '#7a6d63' } },
+                y: { beginAtZero: true, grid: { color: '#eee7df' }, ticks: { color: '#7a6d63', callback: v => 'Γé▒' + v.toLocaleString() } }
+            }
+        }
+    });
+});
+</script>
+<div id="srDemo" style="position:fixed;left:16px;bottom:16px;z-index:2000;background:#231a14;color:#fbf1d8;font:600 13px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)">Front-end demo &middot; sample data</div><script>document.addEventListener("submit",function(e){e.preventDefault();alert("This is a front-end demo. Forms are turned off.");},true);document.querySelectorAll(".sr-status").forEach(function(s){s.addEventListener("change",function(e){e.stopImmediatePropagation();var tr=s.closest("tr");if(tr){tr.dataset.status=s.value;}},true);});</script></body>
+</html>

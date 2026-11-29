@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product | Shoprise</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/adminstyles.css" rel="stylesheet">
+    <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet"><link href="../css/admin.css" rel="stylesheet"><script>document.body.classList.add("sr-admin","sr-legacy");</script><aside class="sr-side" id="srSide">
+    <a class="sr-side__brand" href="Admin-index.html">
+        <img src="../pic/logonatinnobg.png" alt="" width="38" height="38">
+        <span>Shop<em>rise</em></span>
+    </a>
+    <div class="sr-side__label">Menu</div>
+    <ul class="sr-nav">
+                    <li><a href="Admin-index.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a></li>
+                    <li><a href="Admin-product.html" class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Products</a></li>
+                    <li><a href="Admin-tracker.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>Orders</a></li>
+                    <li><a href="Admin-sales.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Sales</a></li>
+                    <li><a href="Admin-user-manage.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users &amp; Admins</a></li>
+            </ul>
+    <a class="sr-side__me" href="Admin-profile.html" title="Edit profile">
+        <img src="../pic/pfp.png" alt="" width="38" height="38" onerror="this.src='../pic/pfp.png'">
+        <span><strong>John Doe</strong><small>Edit profile</small></span>
+    </a>
+    <a class="sr-logout" href="login.html">Log out</a>
+</aside>
+<div class="sr-scrim" onclick="document.body.classList.remove('sr-nav-open')"></div>
+<div class="sr-top">
+    <button class="sr-burger" type="button" aria-label="Open menu" onclick="document.body.classList.toggle('sr-nav-open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div>
+        <div class="sr-crumb">Shoprise Admin</div>
+        <h1>Edit product</h1>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center fw-bold">Edit Product</h2>
+    <form method="POST" action="Admin-edit.html" enctype="multipart/form-data">
+        <div class="row g-4">
+            <!-- Product Name -->
+            <div class="col-md-6">
+                <label for="name" class="form-label fw-bold">Product Name</label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="name" 
+                    name="name" 
+                    value="Thermal Barcode Printer" 
+                    required>
+            </div>
+
+            <!-- Description -->
+            <div class="col-md-12">
+                <label for="description" class="form-label fw-bold">Description</label>
+                <textarea 
+                    class="form-control" 
+                    id="description" 
+                    name="description" 
+                    rows="3" 
+                    placeholder="Enter product description here"
+                    required>Fast 203 dpi printer for shipping and product labels.</textarea>
+            </div>
+
+            <!-- Price -->
+            <div class="col-md-4">
+                <label for="price" class="form-label fw-bold">Price</label>
+                <input 
+                    type="number" 
+                    class="form-control" 
+                    id="price" 
+                    name="price" 
+                    value="8950.00" 
+                    step="0.01" 
+                    required>
+            </div>
+
+            <!-- Stocks -->
+            <div class="col-md-4">
+                <label for="stocks" class="form-label fw-bold">Stocks</label>
+                <input 
+                    type="number" 
+                    class="form-control" 
+                    id="stocks" 
+                    name="stocks" 
+                    value="12" 
+                    required>
+            </div>
+
+            <!-- Product Image -->
+            <div class="col-md-4 text-center">
+                <label for="image" class="form-label fw-bold">Product Image</label>
+                <input 
+                    type="file" 
+                    class="form-control" 
+                    id="image" 
+                    name="image" 
+                    accept="image/*">
+                <img loading="lazy" decoding="async" 
+                    src="../pic/products/BarcodePrint.jpg" 
+                    alt="Current Product Image" 
+                    class="img-thumbnail mt-3" 
+                    style="max-width: 150px;">
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="mt-4 text-center">
+            <button type="submit" class="btn btn-success btn-lg me-2">
+                <i class="fas fa-check-circle"></i> Update Product
+            </button>
+            <a href="Admin-product.html" class="btn btn-secondary btn-lg">
+                <i class="fas fa-times-circle"></i> Cancel
+            </a>
+        </div>
+
+        <!-- Alerts -->
+                    </form>
+</div>
+
+    <!-- Footer -->
+    <footer class="font-HK p-3 text-white Bg-briblo text-center mt-5" style="border-top: 6px solid #fde49e;">
+        ┬⌐ Copyright SHOPPRISE 2024
+    </footer>
+<div id="srDemo" style="position:fixed;left:16px;bottom:16px;z-index:2000;background:#231a14;color:#fbf1d8;font:600 13px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)">Front-end demo &middot; sample data</div><script>document.addEventListener("submit",function(e){e.preventDefault();alert("This is a front-end demo. Forms are turned off.");},true);document.querySelectorAll(".sr-status").forEach(function(s){s.addEventListener("change",function(e){e.stopImmediatePropagation();var tr=s.closest("tr");if(tr){tr.dataset.status=s.value;}},true);});</script></body>
+</html>

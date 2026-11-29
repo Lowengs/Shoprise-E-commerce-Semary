@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Shoprise</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="../css/admin.css" rel="stylesheet">
+    <link rel="icon" href="../pic/logonatinnobg.png" type="image/png">
+    <style>
+        body { font-family: "Hanken Grotesk", system-ui, sans-serif; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+               background: radial-gradient(1200px 600px at 10% -10%, #5a4130 0%, transparent 60%), var(--sr-brand); }
+        .sr-login { width: 100%; max-width: 420px; padding: 34px; }
+        .sr-login h1 { font-size: 1.5rem; font-weight: 800; margin: 14px 0 4px; }
+        .sr-login .form-control { border-radius: 10px; padding: 11px 13px; }
+        .sr-login .form-control:focus { border-color: var(--sr-gold); box-shadow: 0 0 0 4px rgba(201,154,46,.18); }
+        .sr-login .btn { border-radius: 10px; padding: 11px; font-weight: 800; }
+    </style>
+</head>
+<body>
+    <main class="sr-card sr-login sr-rise">
+        <img src="../pic/logonatinnobg.png" alt="Shoprise" width="56" height="56">
+        <h1>Admin sign in</h1>
+        <p class="text-secondary mb-4">Manage products, orders and sales.</p>
+
+        
+        <form action="Admin-login.html" method="POST" class="sr-inline">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-bold">Username or email</label>
+                <input type="text" class="form-control" id="username" name="username" value="" autocomplete="username" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label fw-bold">Password</label>
+                <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn sr-btn-gold w-100">Sign in</button>
+        </form>
+        <p class="text-center text-secondary small mt-4 mb-0"><a href="../login.html" class="text-reset">Back to the shop</a></p>
+    </main>
+<div id="srDemo" style="position:fixed;left:16px;bottom:16px;z-index:2000;background:#231a14;color:#fbf1d8;font:600 13px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)">Front-end demo &middot; sample data</div><script>document.addEventListener("submit",function(e){e.preventDefault();alert("This is a front-end demo. Forms are turned off.");},true);document.querySelectorAll(".sr-status").forEach(function(s){s.addEventListener("change",function(e){e.stopImmediatePropagation();var tr=s.closest("tr");if(tr){tr.dataset.status=s.value;}},true);});</script></body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Shoprise Admin</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="../css/admin.css" rel="stylesheet">
+    <link rel="icon" href="../pic/logonatinnobg.png" type="image/png">
+</head>
+<body class="sr-admin">
+<aside class="sr-side" id="srSide">
+    <a class="sr-side__brand" href="Admin-index.html">
+        <img src="../pic/logonatinnobg.png" alt="" width="38" height="38">
+        <span>Shop<em>rise</em></span>
+    </a>
+    <div class="sr-side__label">Menu</div>
+    <ul class="sr-nav">
+                    <li><a href="Admin-index.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a></li>
+                    <li><a href="Admin-product.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Products</a></li>
+                    <li><a href="Admin-tracker.html" class="is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>Orders</a></li>
+                    <li><a href="Admin-sales.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Sales</a></li>
+                    <li><a href="Admin-user-manage.html" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users &amp; Admins</a></li>
+            </ul>
+    <a class="sr-side__me" href="Admin-profile.html" title="Edit profile">
+        <img src="../pic/pfp.png" alt="" width="38" height="38" onerror="this.src='../pic/pfp.png'">
+        <span><strong>John Doe</strong><small>Edit profile</small></span>
+    </a>
+    <a class="sr-logout" href="login.html">Log out</a>
+</aside>
+<div class="sr-scrim" onclick="document.body.classList.remove('sr-nav-open')"></div>
+<div class="sr-top">
+    <button class="sr-burger" type="button" aria-label="Open menu" onclick="document.body.classList.toggle('sr-nav-open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <div>
+        <div class="sr-crumb">Shoprise Admin</div>
+        <h1>Orders</h1>
+    </div>
+</div>
+<main class="sr-main">
+    <div class="sr-tabs" role="tablist">
+        <button class="is-active" data-filter="pending">Pending<span class="count" data-count="pending">2</span></button>
+        <button data-filter="delivered">Delivered<span class="count" data-count="delivered">4</span></button>
+        <button data-filter="cancelled">Cancelled<span class="count" data-count="cancelled">1</span></button>
+        <button data-filter="all">All<span class="count">7</span></button>
+    </div>
+
+    <section class="sr-card sr-rise">
+        <div class="sr-table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th>Order</th><th>Customer</th><th>Date</th><th>Ship to</th><th>Payment</th><th>Total</th><th>Status</th></tr>
+                </thead>
+                <tbody id="orderRows">
+                                    <tr data-status="pending" id="order-384">
+                        <td class="fw-bold">SR-1001</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 29, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate" title="Makati City, Metro Manila">Makati City, Metro Manila</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="fw-semibold text-nowrap">Γé▒9,150.00</td>
+                        <td>
+                            <select class="form-select form-select-sm sr-status" data-id="384">
+                                                                    <option value="pending" selected>Pending</option>
+                                                                    <option value="delivered" >Delivered</option>
+                                                                    <option value="cancelled" >Cancelled</option>
+                                                            </select>
+                        </td>
+                    </tr>
+                                    <tr data-status="pending" id="order-385">
+                        <td class="fw-bold">SR-1002</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 28, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate" title="Quezon City, Metro Manila">Quezon City, Metro Manila</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="fw-semibold text-nowrap">Γé▒2,650.00</td>
+                        <td>
+                            <select class="form-select form-select-sm sr-status" data-id="385">
+                                                                    <option value="pending" selected>Pending</option>
+                                                                    <option value="delivered" >Delivered</option>
+                                                                    <option value="cancelled" >Cancelled</option>
+                                                            </select>
+                        </td>
+                    </tr>
+                                    <tr data-status="delivered" id="order-386">
+                        <td class="fw-bold">SR-1003</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 26, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate" title="Cebu City, Cebu">Cebu City, Cebu</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="fw-semibold text-nowrap">Γé▒11,700.00</td>
+                        <td>
+                            <select class="form-select form-select-sm sr-status" data-id="386">
+                                                                    <option value="pending" >Pending</option>
+                                                                    <option value="delivered" selected>Delivered</option>
+                                                                    <option value="cancelled" >Cancelled</option>
+                                                            </select>
+                        </td>
+                    </tr>
+                                    <tr data-status="delivered" id="order-387">
+                        <td class="fw-bold">SR-1004</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 23, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate" title="Davao City, Davao del Sur">Davao City, Davao del Sur</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="fw-semibold text-nowrap">Γé▒3,400.00</td>
+                        <td>
+                            <select class="form-select form-select-sm sr-status" data-id="387">
+                                                                    <option value="pending" >Pending</option>
+                                                                    <option value="delivered" selected>Delivered</option>
+                                                                    <option value="cancelled" >Cancelled</option>
+                                                            </select>
+                        </td>
+                    </tr>
+                                    <tr data-status="delivered" id="order-388">
+                        <td class="fw-bold">SR-1005</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 19, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate" title="Pasig City, Metro Manila">Pasig City, Metro Manila</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="fw-semibold text-nowrap">Γé▒24,100.00</td>
+                        <td>
+                            <select class="form-select form-select-sm sr-status" data-id="388">
+                                                                    <option value="pending" >Pending</option>
+                                                                    <option value="delivered" selected>Delivered</option>
+                                                                    <option value="cancelled" >Cancelled</option>
+                                                            </select>
+                        </td>
+                    </tr>
+                                    <tr data-status="cancelled" id="order-389">
+                        <td class="fw-bold">SR-1006</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 17, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate" title="Baguio City, Benguet">Baguio City, Benguet</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="fw-semibold text-nowrap">Γé▒850.00</td>
+                        <td>
+                            <select class="form-select form-select-sm sr-status" data-id="389">
+                                                                    <option value="pending" >Pending</option>
+                                                                    <option value="delivered" >Delivered</option>
+                                                                    <option value="cancelled" selected>Cancelled</option>
+                                                            </select>
+                        </td>
+                    </tr>
+                                    <tr data-status="delivered" id="order-390">
+                        <td class="fw-bold">SR-1007</td>
+                        <td>Louie</td>
+                        <td class="text-secondary text-nowrap">Nov 11, 2026</td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate" title="Iloilo City, Iloilo">Iloilo City, Iloilo</div></td>
+                        <td class="text-capitalize">Cash On Delivery</td>
+                        <td class="fw-semibold text-nowrap">Γé▒4,300.00</td>
+                        <td>
+                            <select class="form-select form-select-sm sr-status" data-id="390">
+                                                                    <option value="pending" >Pending</option>
+                                                                    <option value="delivered" selected>Delivered</option>
+                                                                    <option value="cancelled" >Cancelled</option>
+                                                            </select>
+                        </td>
+                    </tr>
+                                <tr id="noRows" style="display:none"><td colspan="7" class="sr-empty">No orders here.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+(function () {
+    let current = 'pending';
+    const rows = () => document.querySelectorAll('#orderRows tr[data-status]');
+    const tones = { pending: 'tone-gold', delivered: 'tone-green', cancelled: 'tone-red' };
+
+    function paint(select) {
+        select.classList.remove('tone-gold', 'tone-green', 'tone-red');
+        select.classList.add(tones[select.value]);
+    }
+
+    function apply() {
+        let shown = 0;
+        rows().forEach(tr => {
+            const show = current === 'all' || tr.dataset.status === current;
+            tr.style.display = show ? '' : 'none';
+            if (show) shown++;
+        });
+        document.getElementById('noRows').style.display = shown ? 'none' : '';
+    }
+
+    function recount() {
+        const c = { pending: 0, delivered: 0, cancelled: 0 };
+        rows().forEach(tr => c[tr.dataset.status]++);
+        Object.keys(c).forEach(k => document.querySelector('[data-count="' + k + '"]').textContent = c[k]);
+    }
+
+    document.querySelectorAll('.sr-tabs button').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.sr-tabs button').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        current = btn.dataset.filter;
+        apply();
+    }));
+
+    document.querySelectorAll('.sr-status').forEach(sel => {
+        paint(sel);
+        sel.dataset.prev = sel.value;
+        sel.addEventListener('change', async () => {
+            const body = new URLSearchParams({ order_id: sel.dataset.id, status: sel.value });
+            sel.disabled = true;
+            try {
+                const res = await fetch('../PHP/update-order-stat.php', { method: 'POST', body });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Update failed');
+                sel.dataset.prev = sel.value;
+                sel.closest('tr').dataset.status = sel.value;
+                paint(sel);
+                recount();
+                apply();
+            } catch (e) {
+                alert('Could not update the order: ' + e.message);
+                sel.value = sel.dataset.prev;
+            } finally {
+                sel.disabled = false;
+            }
+        });
+    });
+
+    apply();
+})();
+</script>
+<div id="srDemo" style="position:fixed;left:16px;bottom:16px;z-index:2000;background:#231a14;color:#fbf1d8;font:600 13px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)">Front-end demo &middot; sample data</div><script>document.addEventListener("submit",function(e){e.preventDefault();alert("This is a front-end demo. Forms are turned off.");},true);document.querySelectorAll(".sr-status").forEach(function(s){s.addEventListener("change",function(e){e.stopImmediatePropagation();var tr=s.closest("tr");if(tr){tr.dataset.status=s.value;}},true);});</script></body>
+</html>
