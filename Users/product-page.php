@@ -14,7 +14,7 @@ if (is_numeric($productPrice)) {
 }
 
 // Include the database configuration
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Fetch product stock and description from the database
 $stockQuery = "SELECT stock, description FROM products WHERE id = ?";
@@ -158,6 +158,8 @@ if ($result->num_rows > 0) {
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
 
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 <header class="p-3 text-white Bg-briblo">
     <div class="nav-custom">
         <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
@@ -193,7 +195,7 @@ if ($result->num_rows > 0) {
     <div class="row">
         <!-- Product Image -->
         <div class="col-md-6">
-            <img src="../pic/<?php echo htmlspecialchars($productImage); ?>" alt="Product Image" class="product-image img-fluid rounded shadow-lg">
+            <img loading="lazy" decoding="async" src="../pic/<?php echo htmlspecialchars($productImage); ?>" alt="Product Image" class="product-image img-fluid rounded shadow-lg">
         </div>
 
         <!-- Product Details - Move text to the right side -->
@@ -226,6 +228,4 @@ if ($result->num_rows > 0) {
 </div>
 </body>
 
-<footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column" style="border-top: 6px solid #fde49e;">
-    © Copyright SHOPPRISE 2024
-</footer>
+<?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>

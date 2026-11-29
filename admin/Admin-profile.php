@@ -1,10 +1,11 @@
+<?php require_once __DIR__ . '/../PHP/config.php'; require_once __DIR__ . '/partials/layout.php'; $srMe = sr_require_admin(); ?>
 <?php
 // Admin-table.php
 
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Start session to track the logged-in admin
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 
 // Check if the admin is logged in
 if (!isset($_SESSION['admin_id'])) {
@@ -37,13 +38,7 @@ if ($admin === false) {
 <body>
 
 <!-- Header -->
-<header class="p-3 text-white Bg-briblo">
-    <div class="nav-custom">
-        <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-            <a href="admin-index.php"><img class="" src="../pic/logonatin.png" width="65" height="58"></a>
-        </div>
-    </div>
-</header>
+<?php sr_admin_nav('', $srMe, 'My profile', true); ?>
 
 <!-- Main Content -->
 <div class="container my-5">

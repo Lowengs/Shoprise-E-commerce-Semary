@@ -1,5 +1,6 @@
+<?php require_once __DIR__ . '/../PHP/config.php'; require_once __DIR__ . '/partials/layout.php'; $srMe = sr_require_admin(); ?>
 <?php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Check if the request is a POST request
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

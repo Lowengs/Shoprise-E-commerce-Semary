@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Handle updating the quantity of a product in the cart
 if (isset($_POST['product_id']) && isset($_POST['quantity'])) {

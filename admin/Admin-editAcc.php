@@ -1,6 +1,7 @@
+<?php require_once __DIR__ . '/../PHP/config.php'; require_once __DIR__ . '/partials/layout.php'; $srMe = sr_require_admin(); ?>
 <?php
 // admin-edit.php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 if (isset($_GET['id'])) {
     $id = (int) $_GET['id'];
@@ -83,24 +84,7 @@ ob_end_flush(); // End output buffering
     <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
 </head>
 <body>
-    <header class="p-3 text-white Bg-briblo">
-        <div class="nav-custom">
-            <div class="d-flex flex-wrap align-items-center justify-content-between">
-                <a href="Admin-index.php"><img class="me-5" src="../pic/logonatin.png" width="65" height="58"></a>
-                
-                <!-- Admin Profile and Logout -->
-                <div class="d-flex align-items-center">
-                    <!-- Admin text link -->
-                    <a href="Admin-profile.php" class="nav-link px-4 fw-bold text-light me-2">Admin</a>
-                    
-                    <!-- Admin profile image -->
-                    <a href="Admin-profile.php" class="btn rounded-2">
-                        <img src="../pic/pfp.png" width="50" height="50" alt="Admin Profile">
-                    </a>
-                </div>
-            </div>
-        </div>
-    </header>
+    <?php sr_admin_nav('users', $srMe, 'Edit admin', true); ?>
 
     <div class="container mt-5 d-flex justify-content-center align-items-center flex-column">
         <h2 class="text-center fw-bold font-HK">Edit Admin</h2>

@@ -1,10 +1,11 @@
+<?php require_once __DIR__ . '/../PHP/config.php'; require_once __DIR__ . '/partials/layout.php'; $srMe = sr_require_admin(); ?>
 <?php
 
 
 // Fetch all users from the database
 
 // Include the database configuration
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 
 // Fetch products from the database
@@ -13,7 +14,7 @@ $result_users = getUsers();
 
 
 // Start session to track the logged-in admin
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 
 // Check if the admin is logged in
 if (!isset($_SESSION['admin_id'])) {
@@ -40,30 +41,7 @@ if ($admin === false) {
 <link rel="stylesheet" href="../css/adminstyles.css">
 <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
 
-<header class="p-3 text-white Bg-briblo">
-    <div class="nav-custom">
-        <div class="d-flex flex-wrap align-items-center justify-content-between">
-            <a href="Admin-index.php"><img class="me-5" src="../pic/logonatin.png" width="65" height="58"></a>
-
-            <!-- Navbar Links -->
-            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0 ">
-                <li><a href="Admin-index.php" class="nav-link fw-bold text-light">Home</a></li>
-                <li><a href="Admin-user-manage.php" class="nav-link fw-bold text-light">User Management</a></li>
-                <li><a href="Admin-product.php" class="nav-link fw-bold text-light">Products</a></li>
-                <li><a href="Admin-sales.php" class="nav-link fw-bold text-light">Sales</a></li>
-                <li><a href="Admin-tracker.php" class="nav-link fw-bold text-light">Order Tracker</a></li>
-            </ul>
-
-            <!-- Admin Profile and Logout -->
-            <div class="d-flex align-items-center">
-                <a href="Admin-profile.php" class="nav-link px-4 fw-bold text-light">Admin</a>
-                <!-- Admin profile image -->
-    <a href="Admin-profile.php" class="btn rounded-2">  <img src="../pic/Profile/<?php echo htmlspecialchars($admin['profile_picture']); ?>" alt="Profile Picture" class="rounded-circle" width="50" height="50">
-                </a>
-            </div>
-        </div>
-    </div>
-</header>
+<?php sr_admin_nav('users', $srMe, 'Customers', true); ?>
 
 <div class="container mt-5 d-flex justify-content-center align-items-center flex-column">
     <h2 class="text-center fw-bold font-HK">User Management</h2>
@@ -88,15 +66,15 @@ if ($admin === false) {
                 if ($result_users && $result_users->num_rows > 0) {
                     while ($row = $result_users->fetch_assoc()) {
                         echo "<tr>
-                                <td>" . $row["id"] . "</td>
-                                <td>" . $row['username'] . "</td>
-                                <td>" . $row["full_name"] . "</td>
-                                <td>" . $row["email"] . "</td>
-                                <td>" . $row["contact_number"] . "</td>
-                                <td>" . $row["address"] . "</td>
+                                <td>" . htmlspecialchars((string)$row['id']) . "</td>
+                                <td>" . htmlspecialchars((string)$row['username']) . "</td>
+                                <td>" . htmlspecialchars((string)$row['full_name']) . "</td>
+                                <td>" . htmlspecialchars((string)$row['email']) . "</td>
+                                <td>" . htmlspecialchars((string)$row['contact_number']) . "</td>
+                                <td>" . htmlspecialchars((string)$row['address']) . "</td>
                                 <td>
-                                    <a href='user-edit.php?id=" . $row["id"] . "' class='btn btn-warning btn-sm'>Edit</a>
-                                    <a href='user-delete.php?id=" . $row["id"] . "' class='btn btn-danger btn-sm' onclick='return confirm(\"Are you sure you want to delete this user?\")'>Delete</a>
+                                    <a href='user-edit.php?id=" . htmlspecialchars((string)$row['id']) . "' class='btn btn-warning btn-sm'>Edit</a>
+                                    <a href='user-delete.php?id=" . htmlspecialchars((string)$row['id']) . "' class='btn btn-danger btn-sm' onclick='return confirm(\"Are you sure you want to delete this user?\")'>Delete</a>
                                 </td>
                               </tr>";
                     }

@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const row = `
                             <tr>
                                 <td>${product.id}</td>
-                               <td><img src="data:image/png;base64,${product.image_url}" alt="Product Image" style="max-width: 100px; max-height: 100px; width: auto; height: auto;"> </td>
+                               <td><img loading="lazy" decoding="async" src="data:image/png;base64,${product.image_url}" alt="Product Image" style="max-width: 100px; max-height: 100px; width: auto; height: auto;"> </td>
 <td>${product.name}</td>
                                 <td>₱${product.price.toFixed(2)}</td>
                                 <td>${product.stock}</td>

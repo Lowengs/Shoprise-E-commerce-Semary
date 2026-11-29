@@ -1,5 +1,5 @@
 <?php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Start session to track the logged-in user
 session_start();
@@ -39,6 +39,8 @@ if ($result->num_rows > 0) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap">
     <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 </head>
 <body>
 
@@ -124,10 +126,7 @@ if ($result->num_rows > 0) {
 
 
 
-<!-- Footer -->
-<footer class="font-HK p-3 text-white Bg-briblo text-center" style="border-top: 6px solid #fde49e;">
-    © Copyright SHOPPRISE 2024
-</footer>
+<?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>
 
 </body>
 </html>

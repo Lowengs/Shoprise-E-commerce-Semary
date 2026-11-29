@@ -1,6 +1,6 @@
 <?php
 //product.php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Fetch products from the database
 $products = getProducts();
@@ -45,6 +45,8 @@ if ($result->num_rows > 0) {
 <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
 
 <!--nav bar-->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 <header class="p-3 text-white Bg-briblo" style="">
     <div class="nav-custom">
         <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
@@ -109,7 +111,7 @@ if ($result->num_rows > 0) {
         ?>
             <div class="col-md-3">
                 <div class="product-container shadow-lg rounded p-3">
-                    <img src="../pic/<?php echo htmlspecialchars($productImage); ?>" alt="Product Image" class="img-fluid rounded">
+                    <img loading="lazy" decoding="async" src="../pic/<?php echo htmlspecialchars($productImage); ?>" alt="Product Image" class="img-fluid rounded">
                     <h2 class="fw-bold mt-2"><?php echo htmlspecialchars($productName); ?></h2>
                     <p class="text-warning fw-bold">₱<?php echo number_format($productPrice, 2); ?></p>
                     <p class="text-muted"><strong>Description:</strong> <?php echo htmlspecialchars($description); ?></p>
@@ -231,8 +233,4 @@ if ($result->num_rows > 0) {
     </div>
 
 
-<!-- Footer -->
-<footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column"
-    style="border-top: 6px solid #fde49e;">
-    © Copyright SHOPPRISE 2024
-</footer>
+<?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>

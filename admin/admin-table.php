@@ -1,7 +1,8 @@
+<?php require_once __DIR__ . '/../PHP/config.php'; require_once __DIR__ . '/partials/layout.php'; $srMe = sr_require_admin(); ?>
 <?php
 // Admin-table.php
-require_once '../PHP/Config.php';
-session_start();
+require_once '../PHP/config.php';
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 // Fetch all users from the database
 
 // Fetch all admins from the database
@@ -36,29 +37,7 @@ $conn->close();
 <link rel="stylesheet" href="../css/adminstyles.css">
 <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
 
-<header class="p-3 text-white Bg-briblo">
-        <div class="nav-custom">
-            <div class="d-flex flex-wrap align-items-center justify-content-between">
-                <a href="Admin-index.php"><img class="me-5" src="../pic/logonatin.png" width="65" height="58"></a>
-
-                <!-- Navbar Links -->
-                <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0 ">
-                    <li><a href="Admin-index.php" class="nav-link fw-bold text-light">Home</a></li>
-                    <li><a href="Admin-user-manage.php" class="nav-link fw-bold text-light">User Management</a></li>
-                    <li><a href="Admin-product.php" class="nav-link fw-bold text-light">Products</a></li>
-                    <li><a href="Admin-sales.php" class="nav-link fw-bold text-light">Sales</a></li>
-                    <li><a href="Admin-tracker.php" class="nav-link fw-bold text-light">Order Tracker</a></li>
-                </ul>
-
-                <!-- Admin Profile and Logout -->
-                <div class="d-flex align-items-center">
-                    <a href="Admin-profile.php" class="nav-link px-4 fw-bold text-light">Admin</a>
-                    <a href="Admin-profile.php" class="btn rounded-2"><img src="../pic/pfp.png" width="50"
-                            height="50"></a>
-                </div>
-            </div>
-        </div>
-    </header>
+<?php sr_admin_nav('users', $srMe, 'Admins', true); ?>
 <div class="container mt-5 d-flex justify-content-center align-items-center flex-column">
     <h2 class="text-center fw-bold font-HK">Admin Management</h2>
 
@@ -85,13 +64,13 @@ $conn->close();
                 if ($result_admins && $result_admins->num_rows > 0) {
                     while ($row = $result_admins->fetch_assoc()) {
                         echo "<tr>
-                                <td>" . $row["id"] . "</td>
-                                <td>" . $row['username'] . "</td>
-                                <td>" . $row["full_name"] . "</td>
-                                <td>" . $row["email"] . "</td>
+                                <td>" . htmlspecialchars((string)$row['id']) . "</td>
+                                <td>" . htmlspecialchars((string)$row['username']) . "</td>
+                                <td>" . htmlspecialchars((string)$row['full_name']) . "</td>
+                                <td>" . htmlspecialchars((string)$row['email']) . "</td>
                                 <td>
-                                    <a href='admin-editacc.php?id=" . $row["id"] . "' class='btn btn-warning btn-sm'>Edit</a>
-                                    <a href='admin-delete.php?id=" . $row["id"] . "' class='btn btn-danger btn-sm' onclick='return confirm(\"Are you sure you want to delete this admin?\")'>Delete</a>
+                                    <a href='admin-editacc.php?id=" . htmlspecialchars((string)$row['id']) . "' class='btn btn-warning btn-sm'>Edit</a>
+                                    <a href='admin-delete.php?id=" . htmlspecialchars((string)$row['id']) . "' class='btn btn-danger btn-sm' onclick='return confirm(\"Are you sure you want to delete this admin?\")'>Delete</a>
                                 </td>
                               </tr>";
                     }

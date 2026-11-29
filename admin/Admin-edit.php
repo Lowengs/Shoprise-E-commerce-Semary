@@ -1,5 +1,6 @@
+<?php require_once __DIR__ . '/../PHP/config.php'; require_once __DIR__ . '/partials/layout.php'; $srMe = sr_require_admin(); ?>
 <?php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Get product ID from query parameter
 $product_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
@@ -42,34 +43,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Product | Shoprise</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/adminstyles.css" rel="stylesheet">
     <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
 </head>
 <body>
-<header class="p-3 text-white Bg-briblo">
-    <div class="nav-custom">
-        <div class="d-flex flex-wrap align-items-center justify-content-between">
-            <a href="Admin-index.php"><img class="me-5" src="../pic/logonatin.png" width="65" height="58"></a>
-
-            <!-- Navbar Links -->
-            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0 ">
-                <li><a href="Admin-index.php" class="nav-link fw-bold text-light">Home</a></li>
-                <li><a href="Admin-user-manage.php" class="nav-link fw-bold text-light">User Management</a></li>
-                <li><a href="Admin-product.php" class="nav-link fw-bold text-light">Products</a></li>
-                <li><a href="Admin-sales.php" class="nav-link fw-bold text-light">Sales</a></li>
-                <li><a href="Admin-tracker.php" class="nav-link fw-bold text-light">Order Tracker</a></li>
-            </ul>
-
-            <!-- Admin Profile and Logout -->
-            <div class="d-flex align-items-center">
-                <a href="Admin-profile.php" class="nav-link px-4 fw-bold text-light">Admin</a>
-                <a href="Admin-profile.php" class="btn rounded-2"><img src="../pic/pfp.png" width="50"
-                        height="50"></a>
-            </div>
-        </div>
-    </div>
-</header>
+<?php sr_admin_nav('products', $srMe, 'Edit product', true); ?>
 
 <div class="container mt-5">
     <h2 class="mb-4 text-center fw-bold">Edit Product</h2>
@@ -133,7 +113,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     id="image" 
                     name="image" 
                     accept="image/*">
-                <img 
+                <img loading="lazy" decoding="async" 
                     src="<?php echo htmlspecialchars($product['image_url']); ?>" 
                     alt="Current Product Image" 
                     class="img-thumbnail mt-3" 

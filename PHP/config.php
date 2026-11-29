@@ -10,24 +10,19 @@ $username = "root";
 $password = "";
 $dbname = "shoprise";
 
-$conn = new mysqli($servername, $username, $password);
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+try {
+    // Fast path: connect straight to the database (one round trip)
+    $conn = new mysqli($servername, $username, $password, $dbname);
+} catch (mysqli_sql_exception $e) {
+    if ($e->getCode() !== 1049) {
+        die("Connection failed: " . $e->getMessage());
+    }
+    // First run only: the database does not exist yet, so create it
+    $conn = new mysqli($servername, $username, $password);
+    $conn->query("CREATE DATABASE IF NOT EXISTS `$dbname`");
+    $conn->select_db($dbname);
 }
-
-// Increase timeouts
-$conn->options(MYSQLI_OPT_CONNECT_TIMEOUT, 300);
-$conn->query("SET SESSION wait_timeout = 28800");
-
-// Create database if it doesn't exist
-if ($conn->query("CREATE DATABASE IF NOT EXISTS $dbname") !== TRUE) {
-    die("Error creating database: " . $conn->error);
-}
-
-// Select the database
-$conn->select_db($dbname);
+$conn->set_charset("utf8mb4");
 
 // =======================
 // Helper Function
@@ -42,8 +37,8 @@ function checkConnection($conn) {
 // Ensure Directories Exist
 // =======================
 $dirs = [
-    "../pic/products/",
-    "../pic/Profile/admin/"
+    __DIR__ . "/../pic/products/",
+    __DIR__ . "/../pic/Profile/admin/"
 ];
 foreach ($dirs as $dir) {
     if (!is_dir($dir)) mkdir($dir, 0777, true);
@@ -93,7 +88,7 @@ function updateProduct($id, $name, $description, $price, $stock, $image) {
         } else return "Error uploading image.";
     } else {
         $stmt = $conn->prepare("UPDATE products SET name=?, description=?, price=?, stock=? WHERE id=?");
-        $stmt->bind_param("ssdsi", $name, $description, $price, $stock, $id);
+        $stmt->bind_param("ssdii", $name, $description, $price, $stock, $id);
     }
     $res = $stmt->execute();
     $stmt->close();
@@ -130,7 +125,7 @@ function addOrderItems($order_id, $cart) {
         $product = getProductById($product_id);
         if ($product) {
             $stmt = $conn->prepare("INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)");
-            $stmt->bind_param("iidi", $order_id, $product_id, $quantity, $product['price']);
+            $stmt->bind_param("iiid", $order_id, $product_id, $quantity, $product['price']);
             $stmt->execute();
             $stmt->close();
         }

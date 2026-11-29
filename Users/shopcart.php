@@ -1,7 +1,7 @@
 <?php
 //shopcart.php
 session_start();
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 
 // Initialize cart if not set
@@ -54,6 +54,8 @@ if (isset($_POST['remove_from_cart'])) {
             font-size: 16px;
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 </head>
 
 <body>
@@ -93,7 +95,7 @@ if (isset($_POST['remove_from_cart'])) {
                                 ?>
                                 <tr data-product-id="<?php echo $product_id; ?>">
                                     <td>
-                                        <img src="<?php echo htmlspecialchars($product['image_url']); ?>"
+                                        <img loading="lazy" decoding="async" src="<?php echo htmlspecialchars($product['image_url']); ?>"
                                             alt="<?php echo htmlspecialchars($product['name']); ?>" class="img-fluid"
                                             style="object-fit: cover; width: 80px;">
                                         <span class="ms-2"><?php echo htmlspecialchars($product['name']); ?></span>
@@ -225,10 +227,7 @@ if (isset($_POST['remove_from_cart'])) {
 
     </script>
 
-    <footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column"
-        style="border-top: 6px solid #fde49e;">
-        © Copyright SHOPPRISE 2024
-    </footer>
+    <?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>
 </body>
 
 </html>

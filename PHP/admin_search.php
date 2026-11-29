@@ -3,7 +3,7 @@
 header('Content-Type: application/json');
 
 // Include your database configuration file
-require_once 'Config.php';
+require_once 'config.php';
 
 // Get the POST data
 $input = file_get_contents('php://input');

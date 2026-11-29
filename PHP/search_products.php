@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: application/json');
-require_once 'Config.php';
+require_once 'config.php';
 // Fetch the data sent by the client
 $data = json_decode(file_get_contents('php://input'), true);
 $search = $data['search'] ?? '';  // Set search query to empty string if not provided

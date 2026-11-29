@@ -7,6 +7,8 @@
     <!-- Bootstrap CSS -->
     <link href="css/styles.css" rel="stylesheet">
     <link rel="icon" href="pic/logonatinnobg.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="css/shop.css" rel="stylesheet">
 </head>
 <body style="background-color: #fef1e4;">
     <div class="d-flex flex-column justify-content-center align-items-center min-vh-100 text-center">
@@ -16,9 +18,7 @@
         <br>
         <a href="guest/homepage.php" class="btn btn-outline-warning ms-2 button-custom">GET STARTED</a>
     </div>
-    <footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column" style="border-top: 6px solid #fde49e;">
-        © Copyright SHOPPRISE 2024
-    </footer>
+    <?php include __DIR__ . '/PHP/partials/shop-footer.php'; ?>
     <script src="js/loading-screen.js"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ document.getElementById('searchButton').addEventListener('click', function () {
                         <a href="product-page.php?product_id=${product.id}&product_name=${product.name}&price=${product.price}&location=${product.location}&product_image=${product.image_url}"
                             class="text-decoration-none text-dark">
                             <div class="product-card">
-                                <img src="${product.image_url}" alt="${product.name}"
+                                <img loading="lazy" decoding="async" src="${product.image_url}" alt="${product.name}"
                                     class="img-fluid" style="object-fit: cover;">
                                 <div class="d-flex justify-content-between align-items-start mt-2">
                                     <div class="pt-2" style="text-align: left;">

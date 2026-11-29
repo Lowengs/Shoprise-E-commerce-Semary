@@ -1,5 +1,6 @@
+<?php require_once __DIR__ . '/../PHP/config.php'; require_once __DIR__ . '/partials/layout.php'; $srMe = sr_require_admin(); ?>
 <?php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Check if form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -36,30 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="icon" href="../pic/logonatinnobg.png" type="image/png">
 </head>
 <body>
-<header class="p-3 text-white Bg-briblo">
-    <div class="nav-custom">
-        <div class="d-flex flex-wrap align-items-center justify-content-between">
-            <a href="Admin-index.php"><img class="me-5" src="../pic/logonatin.png" width="65" height="58"></a>
-            
-            <!-- Navbar Links -->
-            <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0 ">
-            <li><a href="Admin-index.php" class="nav-link  fw-bold text-light">Home</a></li>
-                <li><a href="Admin-user-manage.php" class="nav-link  fw-bold text-light">User Management</a></li>
-                <li><a href="Admin-product.php" class="nav-link  fw-bold text-light">Products</a></li>
-                <li><a href="Admin-sales.php" class="nav-link  fw-bold text-light">Sales</a></li>
-                <li><a href="Admin-tracker.php" class="nav-link  fw-bold text-light">User Tracker</a></li>
-            </ul>
-
-            <!-- Admin Profile and Logout -->
-            <div class="d-flex align-items-center">
-                <a href="Admin-profile.php" class="nav-link px-4 fw-bold text-light">
-                    Admin
-                </a>
-                <a href="Admin-profile.php" class="btn rounded-2"><img src="../pic/pfp.png" width="50" height="50"></a>
-            </div>
-        </div>
-    </div>
-</header>
+<?php sr_admin_nav('products', $srMe, 'Add product', true); ?>
 
 
     <div class="container mt-5 d-flex justify-content-center">

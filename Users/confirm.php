@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Function to get the total price of the cart
 function getCartTotal($cart)
@@ -15,10 +15,21 @@ function getCartTotal($cart)
     return $total;
 }
 
-$order_number = $_SESSION['order_number'];
+if (!isset($_SESSION['user_id'])) {
+    header('Location: ../login.php');
+    exit();
+}
 
 // Fetch user's cart from the session
 $cart = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
+
+// Nothing to order (empty cart, or the page was refreshed after ordering)
+if (empty($cart)) {
+    header('Location: shopcart.php');
+    exit();
+}
+
+$order_number = $_SESSION['order_number'] ?? ('SR-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(3))));
 
 // Calculate totals
 $subtotal = getCartTotal($cart);
@@ -61,8 +72,9 @@ $stmt->bind_param("isssss", $user_id, $order_number, $total, $shipping_address, 
 
 // Execute the statement and check for success
 if ($stmt->execute()) {
-    // Clear the cart after displaying the order summary
-    unset($_SESSION['cart']);
+    // Save each item of the order, then clear the cart
+    addOrderItems($stmt->insert_id, $cart);
+    unset($_SESSION['cart'], $_SESSION['order_number']);
 } else {
     // Handle error
     echo "Error: " . $stmt->error;
@@ -79,6 +91,8 @@ $stmt->close();
     <link href="../css/styles.css" rel="stylesheet">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home" />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 </head>
 
 <body>
@@ -136,7 +150,7 @@ $stmt->close();
                                 ?>
                                     <div class="row my-3">
                                         <div class="col-md-2">
-                                            <img src="<?php echo htmlspecialchars($product['image_url']); ?>"
+                                            <img loading="lazy" decoding="async" src="<?php echo htmlspecialchars($product['image_url']); ?>"
                                                 alt="<?php echo htmlspecialchars($product['name']); ?>" class="img-fluid"
                                                 style="max-width: 100px;">
                                         </div>
@@ -186,11 +200,7 @@ $stmt->close();
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column"
-        style="border-top: 6px solid #fde49e;">
-        © Copyright SHOPPRISE 2024
-    </footer>
+    <?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>
 </body>
 
 </html>

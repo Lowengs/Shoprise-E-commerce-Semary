@@ -1,6 +1,6 @@
 <?php
 // Admin-createuser.php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 $error = $success = "";
 

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Initialize cart if not set
 if (!isset($_SESSION['cart'])) {
@@ -76,6 +76,8 @@ $full_address = isset($user_data)
     <link href="../css/styles.css" rel="stylesheet">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home" />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 </head>
 
 <body>
@@ -128,7 +130,7 @@ $full_address = isset($user_data)
                     ?>
                     <div class="row my-3">
                         <div class="col-md-2">
-                            <img src="<?php echo htmlspecialchars($product['image_url']); ?>"
+                            <img loading="lazy" decoding="async" src="<?php echo htmlspecialchars($product['image_url']); ?>"
                                 alt="<?php echo htmlspecialchars($product['name']); ?>" class="img-fluid"
                                 style="max-width: 100px;">
                         </div>
@@ -179,11 +181,7 @@ $full_address = isset($user_data)
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column"
-        style="border-top: 6px solid #fde49e;">
-        © Copyright SHOPPRISE 2024
-    </footer>
+    <?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>
 </body>
 
 </html>

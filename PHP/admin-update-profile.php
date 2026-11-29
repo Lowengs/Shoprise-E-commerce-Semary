@@ -1,7 +1,7 @@
 <?php
 // update-profile.php
 
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Start session to track the logged-in admin
 session_start();

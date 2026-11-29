@@ -1,206 +1,117 @@
 <?php
-session_start();
-require_once '../PHP/Config.php';
+// Admin-sales.php: sales report for delivered orders
+require_once '../PHP/config.php';
+require_once __DIR__ . '/partials/layout.php';
+$admin = sr_require_admin();
 
-// Check if the admin is logged in
-if (!isset($_SESSION['admin_id'])) {
-    header("Location: Admin-login.php");
-    exit();
+$sum = $conn->query("
+    SELECT COUNT(*) AS orders, COALESCE(SUM(total), 0) AS revenue, COALESCE(AVG(total), 0) AS avg_order
+    FROM orders WHERE status = 'delivered'
+")->fetch_assoc();
+
+// Revenue per day, last 30 days, for the chart
+$daily = $conn->query("
+    SELECT DATE(created_at) AS day, SUM(total) AS revenue
+    FROM orders
+    WHERE status = 'delivered' AND created_at >= CURDATE() - INTERVAL 29 DAY
+    GROUP BY DATE(created_at)
+");
+$byDay = [];
+while ($daily && $r = $daily->fetch_assoc()) $byDay[$r['day']] = (float)$r['revenue'];
+$labels = []; $values = [];
+for ($i = 29; $i >= 0; $i--) {
+    $d = date('Y-m-d', strtotime("-$i day"));
+    $labels[] = date('M j', strtotime($d));
+    $values[] = $byDay[$d] ?? 0;
 }
 
-// Fetch all orders from the database
-$sql_orders = "SELECT o.id AS order_id, o.created_at AS order_date, o.order_number, o.total, o.address, o.payment_method, u.full_name 
-               FROM orders o 
-               JOIN users u ON o.user_id = u.id
-               ORDER BY o.created_at DESC";
-$result_orders = $conn->query($sql_orders);
-if (!$result_orders) {
-    die("Query failed: " . $conn->error);
-}
+$sales = $conn->query("
+    SELECT o.created_at, o.order_number, o.total, o.address, o.payment_method, u.full_name
+    FROM orders o JOIN users u ON o.user_id = u.id
+    WHERE o.status = 'delivered'
+    ORDER BY o.created_at DESC
+");
 
-// Calculate total sales
-$total_sales = 0;
-if ($result_orders && $result_orders->num_rows > 0) {
-    while ($row = $result_orders->fetch_assoc()) {
-        $total_sales += $row['total'];
-    }
-    // Re-execute the query to fetch the rows again for display
-    $result_orders = $conn->query($sql_orders);
-}
-$order_dates = [];
-$order_totals = [];
-
-// Fetch completed orders and populate chart data
-if ($result_orders && $result_orders->num_rows > 0) {
-    while ($row = $result_orders->fetch_assoc()) {
-        // Push the order date and total into the arrays
-        $order_dates[] = date('d F, Y', strtotime($row['order_date']));
-        $order_totals[] = $row['total'];
-    }
-}
-
-// Fetch only completed (delivered) orders from the database
-$sql_orders = "SELECT o.id AS order_id, o.created_at AS order_date, o.order_number, o.total, o.address, o.payment_method, u.full_name 
-               FROM orders o 
-               JOIN users u ON o.user_id = u.id
-               WHERE o.status = 'delivered' 
-               ORDER BY o.created_at DESC";
-$result_orders = $conn->query($sql_orders);
-if (!$result_orders) {
-    die("Query failed: " . $conn->error);
-}
-
-// Calculate total sales for completed orders
-$total_sales = 0;
-if ($result_orders && $result_orders->num_rows > 0) {
-    while ($row = $result_orders->fetch_assoc()) {
-        $total_sales += $row['total'];
-    }
-    // Re-execute the query to fetch the rows again for display
-    $result_orders = $conn->query($sql_orders);
-}
-
-// Initialize arrays to hold chart data
-
-
-
-// Check if the admin is logged in
-if (!isset($_SESSION['admin_id'])) {
-    header('Location: ../login.php'); // Redirect to login if not logged in
-    exit();
-}
-
-$admin_id = $_SESSION['admin_id']; // Get the admin ID from the session
-
-// Fetch admin details from the database
-$admin = getAdminById($admin_id); // Fetch the data for the logged-in admin
-
-if ($admin === false) {
-    echo "Admin not found.";
-    exit();
-}
-
-
+sr_admin_head('Sales');
+sr_admin_nav('sales', $admin, 'Sales report');
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shoprise | Sales Report</title>
-    <link href="../css/adminstyles.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-
-    <!-- Navbar -->
-    <header class="p-3 text-white Bg-briblo">
-        <div class="nav-custom">
-            <div class="d-flex flex-wrap align-items-center justify-content-between">
-                <a href="Admin-index.php"><img class="me-5" src="../pic/logonatin.png" width="65" height="58"></a>
-                
-                <!-- Navbar Links -->
-                <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0 ">
-                    <li><a href="Admin-index.php" class="nav-link fw-bold text-light">Home</a></li>
-                    <li><a href="Admin-user-manage.php" class="nav-link fw-bold text-light">User  Management</a></li>
-                    <li><a href="Admin-product.php" class="nav-link fw-bold text-light">Products</a></li>
-                    <li><a href="Admin-sales.php" class="nav-link fw-bold text-light">Sales</a></li>
-                    <li><a href="Admin-tracker.php" class="nav-link fw-bold text-light">Order Tracker</a></li>
-                </ul>
-
-                <!-- Admin Profile and Logout -->
-                <div class="d-flex align-items-center">
-                    <a href="Admin-profile.php" class="nav-link px-4 fw-bold text-light">
-                        Admin
-                    </a>
-                        <a href="Admin-profile.php" class="btn rounded-2">  <img src="../pic/Profile/<?php echo htmlspecialchars($admin['profile_picture']); ?>" alt="Profile Picture" class="rounded-circle" width="50" height="50">
-                </a></div>
-            </div>
+<main class="sr-main">
+    <section class="sr-stats">
+        <div class="sr-card sr-stat sr-rise">
+            <div class="sr-stat__icon tone-gold"><?php echo sr_icon('coin'); ?></div>
+            <div class="sr-stat__label">Total revenue</div>
+            <div class="sr-stat__value">₱<?php echo number_format($sum['revenue'], 2); ?></div>
         </div>
-    </header>
-
-    <!-- Sales Report Section -->
-    <div class="container mt-5 d-flex justify-content-center align-items-center flex-column">
-        <h2 class="text-center fw-bold font-HK">Sales Report</h2>
-
-        <!-- Total Sales -->
-        <div class="alert alert-info text-center w-100 fw-bold mt-3">
-            Total Sales: ₱<?php echo number_format($total_sales, 2); ?>
+        <div class="sr-card sr-stat sr-rise">
+            <div class="sr-stat__icon tone-green"><?php echo sr_icon('truck'); ?></div>
+            <div class="sr-stat__label">Delivered orders</div>
+            <div class="sr-stat__value"><?php echo (int)$sum['orders']; ?></div>
         </div>
+        <div class="sr-card sr-stat sr-rise">
+            <div class="sr-stat__icon tone-blue"><?php echo sr_icon('chart'); ?></div>
+            <div class="sr-stat__label">Average order</div>
+            <div class="sr-stat__value">₱<?php echo number_format($sum['avg_order'], 2); ?></div>
+        </div>
+    </section>
 
-        <!-- Sales Table -->
-        <div class="table-responsive mt-4 w-100">
-            <table class="table table-striped table-bordered">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Order Date</th>
-                        <th>Order Number</th>
-                        <th>Customer/User Name</th>
-                        <th>Shipping Address</th>
-                        <th>Payment Method</th>
-                        <th>Total</th>
-                    </tr>
-                </thead>
+    <section class="sr-card mb-4 sr-rise">
+        <div class="sr-card__head"><h2>Revenue, last 30 days</h2></div>
+        <div class="sr-card__body"><div style="height:300px"><canvas id="salesChart"></canvas></div></div>
+    </section>
+
+    <section class="sr-card sr-rise">
+        <div class="sr-card__head"><h2>Delivered orders</h2></div>
+        <div class="sr-table-wrap">
+            <table class="table">
+                <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Ship to</th><th>Payment</th><th class="text-end">Total</th></tr></thead>
                 <tbody>
-                    <?php
-                    if ($result_orders && $result_orders->num_rows > 0) {
-                        while ($row = $result_orders->fetch_assoc()) {
-                            echo "<tr>
-                                    <td>" . date('d F, Y', strtotime($row['order_date'])) . "</td>
-                                    <td>" . htmlspecialchars($row['order_number']) . "</td>
-                                    <td>" . htmlspecialchars($row['full_name']) . "</td>
-                                    <td>" . htmlspecialchars($row['address']) . "</td>
-                                    <td>" . htmlspecialchars($row['payment_method']) . "</td>
-                                    <td>₱" . number_format($row['total'], 2) . "</td>
-                                  </tr>";
-                        }
-                    } else {
-                        echo "<tr><td colspan='6' class='text-center'>No sales found</td></tr>";
-                    }
-                    ?>
+                <?php if ($sales && $sales->num_rows): while ($row = $sales->fetch_assoc()): ?>
+                    <tr>
+                        <td class="fw-bold"><?php echo htmlspecialchars($row['order_number']); ?></td>
+                        <td><?php echo htmlspecialchars($row['full_name']); ?></td>
+                        <td class="text-secondary text-nowrap"><?php echo date('M j, Y', strtotime($row['created_at'])); ?></td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate"><?php echo htmlspecialchars($row['address']); ?></div></td>
+                        <td class="text-capitalize"><?php echo htmlspecialchars($row['payment_method']); ?></td>
+                        <td class="text-end fw-semibold">₱<?php echo number_format($row['total'], 2); ?></td>
+                    </tr>
+                <?php endwhile; else: ?>
+                    <tr><td colspan="6" class="sr-empty">No delivered orders yet.</td></tr>
+                <?php endif; ?>
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
+</main>
 
-
-    <script>
-    // Prepare arrays for chart data
-    var orderDates = <?php echo json_encode($order_dates); ?>;
-    var orderTotals = <?php echo json_encode($order_totals); ?>;
-
-    // Create the chart
-    var ctx = document.getElementById('salesChart').getContext('2d');
-    var salesChart = new Chart(ctx, {
-        type: 'bar',  // You can change this to 'line' if you prefer a line chart
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script>
+window.addEventListener('load', function () {
+    if (!window.Chart) return;
+    const ctx = document.getElementById('salesChart');
+    const grad = ctx.getContext('2d').createLinearGradient(0, 0, 0, 300);
+    grad.addColorStop(0, 'rgba(201,154,46,.35)');
+    grad.addColorStop(1, 'rgba(201,154,46,0)');
+    new Chart(ctx, {
+        type: 'line',
         data: {
-            labels: orderDates,  // Dates on the x-axis
+            labels: <?php echo json_encode($labels); ?>,
             datasets: [{
-                label: 'Total Sales',
-                data: orderTotals,  // Sales amounts on the y-axis
-                backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                borderColor: 'rgba(54, 162, 235, 1)',
-                borderWidth: 1
+                label: 'Revenue',
+                data: <?php echo json_encode($values); ?>,
+                borderColor: '#c99a2e', backgroundColor: grad, fill: true,
+                tension: .35, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5
             }]
         },
         options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false },
+                tooltip: { callbacks: { label: c => '₱' + c.parsed.y.toLocaleString(undefined, { minimumFractionDigits: 2 }) } } },
             scales: {
-                y: {
-                    beginAtZero: true
-                }
+                x: { grid: { display: false }, ticks: { maxTicksLimit: 8, color: '#7a6d63' } },
+                y: { beginAtZero: true, grid: { color: '#eee7df' }, ticks: { color: '#7a6d63', callback: v => '₱' + v.toLocaleString() } }
             }
         }
     });
+});
 </script>
-
-<!-- Sales Chart -->
-<div class="container mt-5">
-    <h3 class="text-center">Sales Over Time</h3>
-    <canvas id="salesChart"></canvas>
-</div>
-
-</body>
-</html>
+<?php sr_admin_end(); ?>

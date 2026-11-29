@@ -1,5 +1,5 @@
 <?php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Start session to track the logged-in user
 session_start();
@@ -35,6 +35,8 @@ if ($result->num_rows > 0) {
 
 <title>About | Shopprise!</title>
 <!-- Nav Bar -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 <header class="p-3 text-white Bg-briblo">
     <div class="nav-custom">
         <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
@@ -146,6 +148,4 @@ if ($result->num_rows > 0) {
     </div>
 </div>
 
-<footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column" >
-    © Copyright SHOPPRISE 2024
-</footer>
+<?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>

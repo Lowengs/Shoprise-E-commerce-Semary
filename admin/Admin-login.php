@@ -1,98 +1,98 @@
 <?php
 // Admin-login.php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
+session_start();
 
-$error = "";
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = trim($_POST['username']);
-    $password = trim($_POST['password']);
-
-    // Validate inputs
-    if (empty($username) || empty($password)) {
-        $error = "All fields are required.";
-    } else {
-        // Check if the admin exists
-        $stmt = $conn->prepare("SELECT id, username, password FROM admins WHERE username = ?");
-        $stmt->bind_param("s", $username);
-        $stmt->execute();
-        $stmt->store_result();
-
-        if ($stmt->num_rows > 0) {
-            $stmt->bind_result($id, $username, $hashed_password);
-            $stmt->fetch();
-
-            // Verify the password
-            if ($password === $hashed_password) {
-
-                // Password is correct, start the session
-                session_start();
-                $_SESSION['admin_id'] = $id;
-                $_SESSION['admin_username'] = $username;
-
-                // Redirect to the admin dashboard
-                header("Location: Admin-index.php");
-                exit();
-            } else {
-                $error = "Invalid password.";
-            }
-        } else {
-            $error = "Admin not found.";
-        }
-
-        $stmt->close();
-    }
+if (isset($_SESSION['admin_id'])) {
+    header("Location: Admin-index.php");
+    exit();
 }
 
-$conn->close();
-?>
+$error = "";
+$username = "";
 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if ($username === '' || $password === '') {
+        $error = "Enter your username and password.";
+    } else {
+        $stmt = $conn->prepare("SELECT id, username, password FROM admins WHERE username = ? OR email = ?");
+        $stmt->bind_param("ss", $username, $username);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        $ok = false;
+        if ($row) {
+            if (password_verify($password, $row['password'])) {
+                $ok = true;
+            } elseif (hash_equals($row['password'], $password)) {
+                // Old plain-text password: accept once, then store it hashed
+                $ok = true;
+                $hash = password_hash($password, PASSWORD_DEFAULT);
+                $up = $conn->prepare("UPDATE admins SET password = ? WHERE id = ?");
+                $up->bind_param("si", $hash, $row['id']);
+                $up->execute();
+                $up->close();
+            }
+        }
+
+        if ($ok) {
+            session_regenerate_id(true);
+            $_SESSION['admin_id'] = $row['id'];
+            $_SESSION['admin_username'] = $row['username'];
+            header("Location: Admin-index.php");
+            exit();
+        }
+        $error = "Wrong username or password.";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login</title>
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/adminstyles.css">
-    <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
+    <title>Admin Login | Shoprise</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="../css/admin.css" rel="stylesheet">
+    <link rel="icon" href="../pic/logonatinnobg.png" type="image/png">
+    <style>
+        body { font-family: "Hanken Grotesk", system-ui, sans-serif; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+               background: radial-gradient(1200px 600px at 10% -10%, #5a4130 0%, transparent 60%), var(--sr-brand); }
+        .sr-login { width: 100%; max-width: 420px; padding: 34px; }
+        .sr-login h1 { font-size: 1.5rem; font-weight: 800; margin: 14px 0 4px; }
+        .sr-login .form-control { border-radius: 10px; padding: 11px 13px; }
+        .sr-login .form-control:focus { border-color: var(--sr-gold); box-shadow: 0 0 0 4px rgba(201,154,46,.18); }
+        .sr-login .btn { border-radius: 10px; padding: 11px; font-weight: 800; }
+    </style>
 </head>
 <body>
-    <header class="p-3 text-white Bg-briblo">
-        <div class="nav-custom">
-            <div class="d-flex flex-wrap align-items-center justify-content-between">
-                <a href="Admin-index.php"><img class="me-5" src="../pic/logonatin.png" width="65" height="58"></a>
-                
-                <!-- Admin Profile and Logout -->
-                <div class="d-flex align-items-center">
-                    <a href="Admin-profile.php" class="btn btn-outline-info fw-bold">
-                        Admin
-                    </a>
-                    <a href="Admin-profile.php" class="btn rounded-2"><img src="../pic/pfp.png" width="50" height="50"></a>
-                </div>
+    <main class="sr-card sr-login sr-rise">
+        <img src="../pic/logonatinnobg.png" alt="Shoprise" width="56" height="56">
+        <h1>Admin sign in</h1>
+        <p class="text-secondary mb-4">Manage products, orders and sales.</p>
+
+        <?php if ($error): ?>
+            <div class="alert alert-danger py-2"><?php echo htmlspecialchars($error); ?></div>
+        <?php endif; ?>
+
+        <form action="Admin-login.php" method="POST" class="sr-inline">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-bold">Username or email</label>
+                <input type="text" class="form-control" id="username" name="username" value="<?php echo htmlspecialchars($username); ?>" autocomplete="username" required autofocus>
             </div>
-        </div>
-    </header>
-
-    <div class="container mt-5 d-flex justify-content-center align-items-center">
-        <div class="login-form p-4 bg-white rounded shadow-lg">
-            <h2 class="text-center mb-4">Admin Login</h2>
-            <?php if (!empty($error)): ?>
-                <div class="alert alert-danger"><?php echo $error; ?></div>
-            <?php endif; ?>
-            <form action="Admin-login.php" method="POST">
-                <div class="mb-3">
-                    <label for="username" class="form-label">Username</label>
-                    <input type="text" class="form-control" id="username" name="username" required>
-                </div>
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" required>
-                </div>
-                <button type="submit" class="btn btn-primary w-100">Login</button>
-            </form>
-        </div>
-    </div>
-
+            <div class="mb-4">
+                <label for="password" class="form-label fw-bold">Password</label>
+                <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn sr-btn-gold w-100">Sign in</button>
+        </form>
+        <p class="text-center text-secondary small mt-4 mb-0"><a href="../login.php" class="text-reset">Back to the shop</a></p>
+    </main>
 </body>
 </html>

@@ -9,18 +9,21 @@ $productImage = isset($_GET['product_image']) ? urldecode($_GET['product_image']
 $productId = isset($_GET['product_id']) ? $_GET['product_id'] : '';
 
 // Include the database configuration
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Fetch product stock and description from the database
-$stockQuery = "SELECT stock, description FROM products WHERE id = ?";
+$stockQuery = "SELECT stock, description, price FROM products WHERE id = ?";
 $stmt = $conn->prepare($stockQuery);
-$stmt->bind_param("i", $productId); // 'i' denotes that the parameter is an integer
+$productId = (int)$productId;
+$stmt->bind_param("i", $productId);
 $stmt->execute();
 $result = $stmt->get_result();
 $productData = $result->fetch_assoc();
 
 $stockQuantity = $productData ? $productData['stock'] : 0;
 $description = $productData ? $productData['description'] : 'No description available';
+// Always show the real price from the database, never the one in the URL
+$productPrice = $productData ? (float)$productData['price'] : (float)$productPrice;
 ?>
 
 
@@ -112,6 +115,8 @@ $description = $productData ? $productData['description'] : 'No description avai
 <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon"> 
 
 <!--nav bar-->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 <header class="p-3 text-white Bg-briblo">
     <div class="nav-custom">
         <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
@@ -138,7 +143,7 @@ $description = $productData ? $productData['description'] : 'No description avai
     <div class="row">
         <!-- Product Image -->
         <div class="col-md-6">
-            <img src="../pic/<?php echo htmlspecialchars($productImage); ?>" alt="Product Image" class="product-image img-fluid rounded shadow-lg">
+            <img loading="lazy" decoding="async" src="../pic/<?php echo htmlspecialchars($productImage); ?>" alt="Product Image" class="product-image img-fluid rounded shadow-lg">
         </div>
 
         <!-- Product Details - Move text to the right side -->
@@ -159,7 +164,4 @@ $description = $productData ? $productData['description'] : 'No description avai
 </div>
 </body>
 
-<footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column"
-    style="border-top: 6px solid #fde49e;">
-    © Copyright SHOPPRISE 2024
-</footer>
+<?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>

@@ -1,6 +1,6 @@
 <!-- Links -->
 <?php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Fetch products from the database
 $products = getProducts();
@@ -20,6 +20,8 @@ $products = getProducts();
 <title>Products | Shoprise </title>
 
 <!--nav bar-->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="../css/shop.css" rel="stylesheet">
 <header class="p-3 text-white Bg-briblo">
     <div class="nav-custom">
         <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
@@ -76,7 +78,7 @@ $products = getProducts();
                     <div class="col-md-3 text-decoration-none">
                         <a href="product-page.php?product_id=<?php echo $productId; ?>&product_name=<?php echo $productName; ?>&price=<?php echo $productPrice; ?>&location=<?php echo $productLocation; ?>&product_image=<?php echo $productImage; ?>" class="text-decoration-none text-dark">
                             <div class="product-card">
-                            <img src="<?php echo $row['image_url']; ?>" alt="<?php echo htmlspecialchars($row['name']); ?>" class="img-fluid" style="object-fit: cover;">
+                            <img loading="lazy" decoding="async" src="<?php echo htmlspecialchars($row['image_url']); ?>" alt="<?php echo htmlspecialchars($row['name']); ?>" class="img-fluid" style="object-fit: cover;">
 
                                 <div class="d-flex justify-content-between align-items-start mt-2">
                                     <div class="pt-2" style="text-align: left;">
@@ -113,7 +115,4 @@ $products = getProducts();
 
 
 
-<footer class="font-HK p-3 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column"
-    style="border-top: 6px solid #fde49e;">
-    © Copyright SHOPPRISE 2024
-</footer>
+<?php include __DIR__ . '/../PHP/partials/shop-footer.php'; ?>

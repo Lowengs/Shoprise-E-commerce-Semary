@@ -1,5 +1,5 @@
 <?php
-require_once '../PHP/Config.php';
+require_once '../PHP/config.php';
 
 // Start session
 session_start();

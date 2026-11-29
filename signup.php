@@ -60,16 +60,11 @@ $conn->close();
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=home" />
     <link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="css/shop.css" rel="stylesheet">
 </head>
 
 <body style="background-color: #d8c7b1;">
-    <!-- Navbar -->
-    <header class="p-2 text-white Bg-briblo">
-        <div class="nav-custom d-flex justify-content-between align-items-center">
-            <!-- Center Logo -->
-            <div class="d-flex justify-content-center flex-grow-1 gap-3"></div>
-        </div>
-    </header>
     <div class="container my-5">
         <div class="row align-items-center justify-content-center">
             <!-- Left Sign-Up Form Section -->
@@ -118,9 +113,7 @@ $conn->close();
             </div>
         </div>
     </div>
-    <footer class="font-HK p-1 text-white Bg-briblo justify-content-center align-items-center d-flex flex-column">
-        © Copyright SHOPPRISE 2024
-    </footer>
+    <?php include __DIR__ . '/PHP/partials/shop-footer.php'; ?>
     <script src="js/validation.js"></script>
 </body>
 

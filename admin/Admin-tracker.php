@@ -1,265 +1,122 @@
 <?php
-//Admin-tracker
-session_start();
-require_once '../PHP/Config.php';
+// Admin-tracker.php: all orders, grouped by status
+require_once '../PHP/config.php';
+require_once __DIR__ . '/partials/layout.php';
+$admin = sr_require_admin();
 
-// Check if the admin is logged in
-if (!isset($_SESSION['admin_id'])) {
-    header("Location: Admin-login.php");
-    exit();
+$result = $conn->query("
+    SELECT o.id, o.created_at, o.order_number, o.total, o.address, o.payment_method,
+           LOWER(COALESCE(o.status, 'pending')) AS status, u.full_name
+    FROM orders o JOIN users u ON o.user_id = u.id
+    ORDER BY o.created_at DESC
+");
+$orders = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
+$counts = ['pending' => 0, 'delivered' => 0, 'cancelled' => 0];
+foreach ($orders as $o) {
+    if (isset($counts[$o['status']])) $counts[$o['status']]++;
 }
 
-// Fetch all orders from the database
-// Fetch all pending orders
-$sql_orders = "SELECT o.id AS order_id, o.created_at AS order_date, o.order_number, o.total, o.address, o.payment_method, u.full_name, o.status
-               FROM orders o
-               JOIN users u ON o.user_id = u.id
-               WHERE o.status = 'pending' 
-               AND NOT EXISTS (SELECT 1 FROM orders WHERE id = o.id AND status IN ('delivered', 'cancelled'))
-               ORDER BY o.created_at DESC";
-$result_orders = $conn->query($sql_orders);
-if (!$result_orders) {
-    die("Query failed: " . $conn->error);
-}
-
-// Fetch completed orders (excluding those already completed or cancelled)
-$sql_completed_orders = "SELECT o.id AS order_id, o.created_at AS order_date, o.order_number, o.total, o.address, o.payment_method, u.full_name, o.status
-                         FROM orders o 
-                         JOIN users u ON o.user_id = u.id
-                         WHERE o.status = 'delivered' 
-                         ORDER BY o.created_at DESC";
-$result_completed_orders = $conn->query($sql_completed_orders);
-
-// Fetch cancelled orders (excluding those already completed or pending)
-$sql_cancelled_orders = "SELECT o.id AS order_id, o.created_at AS order_date, o.order_number, o.total, o.address, o.payment_method, u.full_name, o.status 
-                         FROM orders o
-                         JOIN users u ON o.user_id = u.id
-                         WHERE o.status = 'cancelled' 
-                         ORDER BY o.created_at DESC";
-$result_cancelled_orders = $conn->query($sql_cancelled_orders);
-
-
-// Check if the admin is logged in
-if (!isset($_SESSION['admin_id'])) {
-    header('Location: ../login.php'); // Redirect to login if not logged in
-    exit();
-}
-
-$admin_id = $_SESSION['admin_id']; // Get the admin ID from the session
-
-// Fetch admin details from the database
-$admin = getAdminById($admin_id); // Fetch the data for the logged-in admin
-
-if ($admin === false) {
-    echo "Admin not found.";
-    exit();
-}
-
-
+sr_admin_head('Orders');
+sr_admin_nav('orders', $admin, 'Orders');
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shoprise | Order Tracker</title>
-    <link href="../css/adminstyles.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="icon" href="../pic/logonatinnobg.png" type="image/x-icon">
-    <script>
-        function updateStatus(orderId, newStatus) {
-            // Send an AJAX request to update the order status in the database
-            const xhr = new XMLHttpRequest();
-            xhr.open("POST", "../PHP/update-order-stat.php", true);
-            xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-            xhr.onreadystatechange = function () {
-                if (xhr.readyState === 4 && xhr.status === 200) {
-                    const response = JSON.parse(xhr.responseText);
-                    if (response.success) {
-                        // Move the row to the appropriate section
-                        const row = document.getElementById('order-' + orderId);
-                        if (newStatus === 'delivered') {
-                            document.getElementById('completed-orders').appendChild(row);
-                        } else if (newStatus === 'cancelled') {
-                            document.getElementById('cancelled-orders').appendChild(row);
-                        } else {
-                            const statusCell = row.querySelector('.status-cell');
-                            statusCell.innerHTML = newStatus;
-                        }
-                    } else {
-                        alert("Failed to update order status: " + response.message);
-                    }
-                }
-            };
-            xhr.send("order_id=" + orderId + "&status=" + newStatus);
-        }
-
-    </script>
-</head>
-
-<body>
-
-    <!-- Navbar -->
-    <header class="p-3 text-white Bg-briblo">
-        <div class="nav-custom">
-            <div class="d-flex flex-wrap align-items-center justify-content-between">
-                <a href="Admin-index.php"><img class="me-5" src="../pic/logonatin.png" width="65" height="58"></a>
-
-                <!-- Navbar Links -->
-                <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0 ">
-                    <li><a href="Admin-index.php" class="nav-link fw-bold text-light">Home</a></li>
-                    <li><a href="Admin-user-manage.php" class="nav-link fw-bold text-light">User Management</a></li>
-                    <li><a href="Admin-product.php" class="nav-link fw-bold text-light">Products</a></li>
-                    <li><a href="Admin-sales.php" class="nav-link fw-bold text-light">Sales</a></li>
-                    <li><a href="Admin-tracker.php" class="nav-link fw-bold text-light">Order Tracker</a></li>
-                </ul>
-
-                <!-- Admin Profile and Logout -->
-                <div class="d-flex align-items-center">
-                    <a href="Admin-profile.php" class="nav-link px-4 fw-bold text-light">Admin</a>
-                      <!-- Admin profile image -->
-    <a href="Admin-profile.php" class="btn rounded-2">  <img src="../pic/Profile/<?php echo htmlspecialchars($admin['profile_picture']); ?>" alt="Profile Picture" class="rounded-circle" width="50" height="50">
-                </a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Order Tracker Section -->
-    <div class="container mt-5 d-flex justify-content-center align-items-center flex-column">
-        <h1 class="text-center fw-bold font-HK">Order Tracker</h1>
-
-        <!-- Orders Table -->
-        <h3 class="mt-5">Pending</h3>
-        <div class="table-responsive mt-4 w-100">
-
-            <table class="table table-striped table-bordered">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Order Date</th>
-                        <th>Order Number</th>
-                        <th>Customer/User Name</th>
-                        <th>Shipping Address</th>
-                        <th>Payment Method</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php
-                    if ($result_orders && $result_orders->num_rows > 0) {
-                        while ($row = $result_orders->fetch_assoc()) {
-                            echo "<tr id='order-" . $row['order_id'] . "'>
-                                    <td>" . date('d F, Y', strtotime($row['order_date'])) . "</td>
-                                    <td>" . htmlspecialchars($row['order_number']) . "</td>
-                                    <td>" . htmlspecialchars($row['full_name']) . "</td>
-                                    <td>" . htmlspecialchars($row['address']) . "</td>
-                                    <td>" . htmlspecialchars($row['payment_method']) . "</td>
-                                    <td>$" . number_format($row['total'], 2) . "</td>
-                                    <td class='status-cell'>
-                                        <select onchange='updateStatus(" . $row['order_id'] . ", this.value)'>
-                                            <option value='pending' " . ($row['status'] == 'pending' ? 'selected' : '') . ">Pending</option>
-                                            <option value='cancelled' " . ($row['status'] == 'cancelled' ? 'selected' : '') . ">Cancelled</option>
-                                            <option value='delivered' " . ($row['status'] == 'delivered' ? 'selected' : '') . ">Delivered</option>
-                                        </select>
-                                    </td>
-                                  </tr>";
-                        }
-                    } else {
-                        echo "<tr><td colspan='7' class='text-center'>No orders found</td></tr>";
-                    }
-                    ?>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Completed Orders Section -->
-        <h3 class="mt-5">Completed Orders</h3>
-        <div class="table-responsive w-100">
-            <table class="table table-striped table-bordered" id="completed-orders">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Order Date</th>
-                        <th>Order Number</th>
-                        <th>Customer/User Name</th>
-                        <th>Shipping Address</th>
-                        <th>Payment Method</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php
-                    if ($result_completed_orders && $result_completed_orders->num_rows > 0) {
-                        while ($row = $result_completed_orders->fetch_assoc()) {
-                            echo "<tr>
-                                    <td>" . date('d F, Y', strtotime($row['order_date'])) . "</td>
-                                    <td>" . htmlspecialchars($row['order_number']) . "</td>
-                                    <td>" . htmlspecialchars($row['full_name']) . "</td>
-                                    <td>" . htmlspecialchars($row['address']) . "</td>
-                                    <td>" . htmlspecialchars($row['payment_method']) . "</td>
-                                    <td>$" . number_format($row['total'], 2) . "</td>
-                                    <td class='status-cell'>
-                                        <p style='color: green;'>Delivered</p>
-                                    </td>
-                                  </tr>";
-                        }
-                    } else {
-                        echo "<tr><td colspan='7' class='text-center'>No completed orders found</td></tr>";
-                    }
-                    ?>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Cancelled Orders Section -->
-        <h3 class="mt-5">Cancelled Orders</h3>
-        <div class="table-responsive w-100">
-            <table class="table table-striped table-bordered" id="cancelled-orders">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Order Date</th>
-                        <th>Order Number</th>
-                        <th>Customer/User Name</th>
-                        <th>Shipping Address</th>
-                        <th>Payment Method</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php
-                    if ($result_cancelled_orders && $result_cancelled_orders->num_rows > 0) {
-                        while ($row = $result_cancelled_orders->fetch_assoc()) {
-                            echo "<tr>
-                <td>" . date('d F, Y', strtotime($row['order_date'])) . "</td>
-                <td>" . htmlspecialchars($row['order_number']) . "</td>
-                <td>" . htmlspecialchars($row['full_name']) . "</td>
-                <td>" . htmlspecialchars($row['address']) . "</td>
-                <td>" . htmlspecialchars($row['payment_method']) . "</td>
-                <td>$" . number_format($row['total'], 2) . "</td>
-                <td class='status-cell'>
-                    <p style='color: red;'>Cancelled</p>
-                </td>
-              </tr>";
-                        }
-                    } else {
-                        echo "<tr><td colspan='7' class='text-center'>No cancelled orders found</td></tr>";
-                    }
-                    ?>
-
-                </tbody>
-            </table>
-        </div>
+<main class="sr-main">
+    <div class="sr-tabs" role="tablist">
+        <button class="is-active" data-filter="pending">Pending<span class="count" data-count="pending"><?php echo $counts['pending']; ?></span></button>
+        <button data-filter="delivered">Delivered<span class="count" data-count="delivered"><?php echo $counts['delivered']; ?></span></button>
+        <button data-filter="cancelled">Cancelled<span class="count" data-count="cancelled"><?php echo $counts['cancelled']; ?></span></button>
+        <button data-filter="all">All<span class="count"><?php echo count($orders); ?></span></button>
     </div>
 
-    <!-- Footer -->
-    <footer class="font-HK p-3 text-white Bg-briblo text-center mt-5" style="border-top: 6px solid #fde49e;">
-        © Copyright SHOPPRISE 2024
-    </footer>
+    <section class="sr-card sr-rise">
+        <div class="sr-table-wrap">
+            <table class="table">
+                <thead>
+                    <tr><th>Order</th><th>Customer</th><th>Date</th><th>Ship to</th><th>Payment</th><th>Total</th><th>Status</th></tr>
+                </thead>
+                <tbody id="orderRows">
+                <?php foreach ($orders as $o): ?>
+                    <tr data-status="<?php echo htmlspecialchars($o['status']); ?>" id="order-<?php echo (int)$o['id']; ?>">
+                        <td class="fw-bold"><?php echo htmlspecialchars($o['order_number']); ?></td>
+                        <td><?php echo htmlspecialchars($o['full_name']); ?></td>
+                        <td class="text-secondary text-nowrap"><?php echo date('M j, Y', strtotime($o['created_at'])); ?></td>
+                        <td class="text-secondary" style="max-width:260px"><div class="text-truncate" title="<?php echo htmlspecialchars($o['address']); ?>"><?php echo htmlspecialchars($o['address']); ?></div></td>
+                        <td class="text-capitalize"><?php echo htmlspecialchars($o['payment_method']); ?></td>
+                        <td class="fw-semibold text-nowrap">₱<?php echo number_format($o['total'], 2); ?></td>
+                        <td>
+                            <select class="form-select form-select-sm sr-status" data-id="<?php echo (int)$o['id']; ?>">
+                                <?php foreach (['pending' => 'Pending', 'delivered' => 'Delivered', 'cancelled' => 'Cancelled'] as $v => $label): ?>
+                                    <option value="<?php echo $v; ?>" <?php echo $o['status'] === $v ? 'selected' : ''; ?>><?php echo $label; ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                <tr id="noRows" style="display:none"><td colspan="7" class="sr-empty">No orders here.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
 
-</body>
+<script>
+(function () {
+    let current = 'pending';
+    const rows = () => document.querySelectorAll('#orderRows tr[data-status]');
+    const tones = { pending: 'tone-gold', delivered: 'tone-green', cancelled: 'tone-red' };
 
-</html>
+    function paint(select) {
+        select.classList.remove('tone-gold', 'tone-green', 'tone-red');
+        select.classList.add(tones[select.value]);
+    }
+
+    function apply() {
+        let shown = 0;
+        rows().forEach(tr => {
+            const show = current === 'all' || tr.dataset.status === current;
+            tr.style.display = show ? '' : 'none';
+            if (show) shown++;
+        });
+        document.getElementById('noRows').style.display = shown ? 'none' : '';
+    }
+
+    function recount() {
+        const c = { pending: 0, delivered: 0, cancelled: 0 };
+        rows().forEach(tr => c[tr.dataset.status]++);
+        Object.keys(c).forEach(k => document.querySelector('[data-count="' + k + '"]').textContent = c[k]);
+    }
+
+    document.querySelectorAll('.sr-tabs button').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.sr-tabs button').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        current = btn.dataset.filter;
+        apply();
+    }));
+
+    document.querySelectorAll('.sr-status').forEach(sel => {
+        paint(sel);
+        sel.dataset.prev = sel.value;
+        sel.addEventListener('change', async () => {
+            const body = new URLSearchParams({ order_id: sel.dataset.id, status: sel.value });
+            sel.disabled = true;
+            try {
+                const res = await fetch('../PHP/update-order-stat.php', { method: 'POST', body });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'Update failed');
+                sel.dataset.prev = sel.value;
+                sel.closest('tr').dataset.status = sel.value;
+                paint(sel);
+                recount();
+                apply();
+            } catch (e) {
+                alert('Could not update the order: ' + e.message);
+                sel.value = sel.dataset.prev;
+            } finally {
+                sel.disabled = false;
+            }
+        });
+    });
+
+    apply();
+})();
+</script>
+<?php sr_admin_end(); ?>
