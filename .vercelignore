@@ -1,0 +1,3 @@
+# Vercel cannot run PHP; only the static demo is deployed
+*.php
+*.sql
