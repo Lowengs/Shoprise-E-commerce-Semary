@@ -51,61 +51,61 @@
                         </tr>
                     </thead>
                     <tbody>
-                                                        <tr data-product-id="160">
+                                                        <tr data-product-id="624">
                                     <td>
                                         <img loading="lazy" decoding="async" src="../pic/products/BarcodePrint.jpg"
                                             alt="Thermal Barcode Printer" class="img-fluid"
                                             style="object-fit: cover; width: 80px;">
                                         <span class="ms-2">Thermal Barcode Printer</span>
                                     </td>
-                                    <td>Γé▒8,950.00</td>
+                                    <td>₱8,950.00</td>
                                     <td>
                                         <div class="d-flex align-items-center">
                                             <button class="btn btn-outline-secondary" type="button"
-                                                onclick="updateQuantity(160, -1)">-</button>
+                                                onclick="updateQuantity(624, -1)">-</button>
                                             <input type="number" class="form-control mx-2 quantity-input"
                                                 value="1" min="1" name="quantity"
-                                                oninput="updateQuantity(160, 0)">
+                                                oninput="updateQuantity(624, 0)">
                                             <button class="btn btn-outline-secondary" type="button"
-                                                onclick="updateQuantity(160, 1)">+</button>
+                                                onclick="updateQuantity(624, 1)">+</button>
                                         </div>
                                     </td>
-                                    <td class="total-price">Γé▒8,950.00</td>
+                                    <td class="total-price">₱8,950.00</td>
                                     <td>
                                         <form method="POST" action="shopcart.html">
                                             <button class="btn btn-danger" type="submit" name="remove_from_cart" value="1">
                                                 <span class="material-symbols-outlined">delete</span>
                                             </button>
-                                            <input type="hidden" name="product_id" value="160">
+                                            <input type="hidden" name="product_id" value="624">
                                         </form>
                                     </td>
                                 </tr>
-                                                                <tr data-product-id="161">
+                                                                <tr data-product-id="625">
                                     <td>
                                         <img loading="lazy" decoding="async" src="../pic/products/BarcodeScan.jpg"
                                             alt="Handheld Barcode Scanner" class="img-fluid"
                                             style="object-fit: cover; width: 80px;">
                                         <span class="ms-2">Handheld Barcode Scanner</span>
                                     </td>
-                                    <td>Γé▒2,450.00</td>
+                                    <td>₱2,450.00</td>
                                     <td>
                                         <div class="d-flex align-items-center">
                                             <button class="btn btn-outline-secondary" type="button"
-                                                onclick="updateQuantity(161, -1)">-</button>
+                                                onclick="updateQuantity(625, -1)">-</button>
                                             <input type="number" class="form-control mx-2 quantity-input"
                                                 value="2" min="1" name="quantity"
-                                                oninput="updateQuantity(161, 0)">
+                                                oninput="updateQuantity(625, 0)">
                                             <button class="btn btn-outline-secondary" type="button"
-                                                onclick="updateQuantity(161, 1)">+</button>
+                                                onclick="updateQuantity(625, 1)">+</button>
                                         </div>
                                     </td>
-                                    <td class="total-price">Γé▒4,900.00</td>
+                                    <td class="total-price">₱4,900.00</td>
                                     <td>
                                         <form method="POST" action="shopcart.html">
                                             <button class="btn btn-danger" type="submit" name="remove_from_cart" value="1">
                                                 <span class="material-symbols-outlined">delete</span>
                                             </button>
-                                            <input type="hidden" name="product_id" value="161">
+                                            <input type="hidden" name="product_id" value="625">
                                         </form>
                                     </td>
                                 </tr>
@@ -121,7 +121,7 @@
                     <div class="card-body">
                         <h5 class="card-title">Cart Summary</h5>
                         <p class="card-text">Total: <strong
-                                id="total-price">Γé▒13,850.00</strong></p>
+                                id="total-price">₱13,850.00</strong></p>
                         <a href="summary.html" id="checkout-button" class="btn btn-primary w-100 
                     ">Proceed to Checkout</a>
                         <a href="product.html" class=" btn btn-warning w-100 mt-3">Continue Shopping</a>
@@ -150,9 +150,9 @@
             quantityInput.val(quantity);
 
             // Update the total price
-            const price = parseFloat(row.find('td:nth-child(2)').text().replace('Γé▒', '').replace(',', ''));
+            const price = parseFloat(row.find('td:nth-child(2)').text().replace('₱', '').replace(',', ''));
             const totalPrice = row.find('.total-price');
-            totalPrice.text('Γé▒' + (price * quantity).toFixed(2));
+            totalPrice.text('₱' + (price * quantity).toFixed(2));
 
             // Update the cart summary total
             updateCartTotal();
@@ -179,10 +179,10 @@
             const totalPrices = $('.total-price');
             let grandTotal = 0;
             totalPrices.each(function () {
-                grandTotal += parseFloat($(this).text().replace('Γé▒', '').replace(',', ''));
+                grandTotal += parseFloat($(this).text().replace('₱', '').replace(',', ''));
             });
 
-            $('#total-price').text('Γé▒' + grandTotal.toFixed(2));
+            $('#total-price').text('₱' + grandTotal.toFixed(2));
         }
 
         // Initial update of the cart summary total
@@ -192,10 +192,10 @@
             const totalPrices = $('.total-price');
             let grandTotal = 0;
             totalPrices.each(function () {
-                grandTotal += parseFloat($(this).text().replace('Γé▒', '').replace(',', ''));
+                grandTotal += parseFloat($(this).text().replace('₱', '').replace(',', ''));
             });
 
-            $('#total-price').text('Γé▒' + grandTotal.toFixed(2));
+            $('#total-price').text('₱' + grandTotal.toFixed(2));
 
             // Enable or disable the checkout button based on cart contents
             if (grandTotal === 0) {
@@ -234,7 +234,7 @@
             <a href="tel:+1234567890">+123 456 7890</a>
         </div>
     </div>
-    <div class="sh-footer__bottom">┬⌐ 2026 Shoprise. Simplify supply.</div>
+    <div class="sh-footer__bottom">© 2026 Shoprise. Simplify supply.</div>
 </footer>
 <button type="button" class="sh-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>

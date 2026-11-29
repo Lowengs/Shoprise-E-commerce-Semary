@@ -45,7 +45,7 @@
         <div class="sr-card sr-stat sr-rise">
             <div class="sr-stat__icon tone-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div>
             <div class="sr-stat__label">Total revenue</div>
-            <div class="sr-stat__value">Γé▒43,500.00</div>
+            <div class="sr-stat__value">₱43,500.00</div>
         </div>
         <div class="sr-card sr-stat sr-rise">
             <div class="sr-stat__icon tone-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></div>
@@ -55,7 +55,7 @@
         <div class="sr-card sr-stat sr-rise">
             <div class="sr-stat__icon tone-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
             <div class="sr-stat__label">Average order</div>
-            <div class="sr-stat__value">Γé▒10,875.00</div>
+            <div class="sr-stat__value">₱10,875.00</div>
         </div>
     </section>
 
@@ -76,7 +76,7 @@
                         <td class="text-secondary text-nowrap">Nov 26, 2026</td>
                         <td class="text-secondary" style="max-width:260px"><div class="text-truncate">Cebu City, Cebu</div></td>
                         <td class="text-capitalize">Cash On Delivery</td>
-                        <td class="text-end fw-semibold">Γé▒11,700.00</td>
+                        <td class="text-end fw-semibold">₱11,700.00</td>
                     </tr>
                                     <tr>
                         <td class="fw-bold">SR-1004</td>
@@ -84,7 +84,7 @@
                         <td class="text-secondary text-nowrap">Nov 23, 2026</td>
                         <td class="text-secondary" style="max-width:260px"><div class="text-truncate">Davao City, Davao del Sur</div></td>
                         <td class="text-capitalize">Cash On Delivery</td>
-                        <td class="text-end fw-semibold">Γé▒3,400.00</td>
+                        <td class="text-end fw-semibold">₱3,400.00</td>
                     </tr>
                                     <tr>
                         <td class="fw-bold">SR-1005</td>
@@ -92,7 +92,7 @@
                         <td class="text-secondary text-nowrap">Nov 19, 2026</td>
                         <td class="text-secondary" style="max-width:260px"><div class="text-truncate">Pasig City, Metro Manila</div></td>
                         <td class="text-capitalize">Cash On Delivery</td>
-                        <td class="text-end fw-semibold">Γé▒24,100.00</td>
+                        <td class="text-end fw-semibold">₱24,100.00</td>
                     </tr>
                                     <tr>
                         <td class="fw-bold">SR-1007</td>
@@ -100,7 +100,7 @@
                         <td class="text-secondary text-nowrap">Nov 11, 2026</td>
                         <td class="text-secondary" style="max-width:260px"><div class="text-truncate">Iloilo City, Iloilo</div></td>
                         <td class="text-capitalize">Cash On Delivery</td>
-                        <td class="text-end fw-semibold">Γé▒4,300.00</td>
+                        <td class="text-end fw-semibold">₱4,300.00</td>
                     </tr>
                                 </tbody>
             </table>
@@ -130,10 +130,10 @@ window.addEventListener('load', function () {
         options: {
             maintainAspectRatio: false,
             plugins: { legend: { display: false },
-                tooltip: { callbacks: { label: c => 'Γé▒' + c.parsed.y.toLocaleString(undefined, { minimumFractionDigits: 2 }) } } },
+                tooltip: { callbacks: { label: c => '₱' + c.parsed.y.toLocaleString(undefined, { minimumFractionDigits: 2 }) } } },
             scales: {
                 x: { grid: { display: false }, ticks: { maxTicksLimit: 8, color: '#7a6d63' } },
-                y: { beginAtZero: true, grid: { color: '#eee7df' }, ticks: { color: '#7a6d63', callback: v => 'Γé▒' + v.toLocaleString() } }
+                y: { beginAtZero: true, grid: { color: '#eee7df' }, ticks: { color: '#7a6d63', callback: v => '₱' + v.toLocaleString() } }
             }
         }
     });
